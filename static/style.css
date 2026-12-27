@@ -3,16 +3,18 @@
 }
 
 :root {
-  --bg: #F4F4F2;
+  --bg: #F5E6CA;
   --card: #FFFFFF;
-  --ink: #111111;
-  --text: #111111;
-  --muted: #5C5C58;
-  --border: #E5E5E0;
-  --orange: #F26A1B;
-  --orange-soft: #FFF1E8;
-  --hero-dark: #1A0E08;
-  --hero-orange: #C2410C;
+  --ink: #3B2412;
+  --text: #3B2412;
+  --header: #4A2C17;
+  --muted: #6E4F37;
+  --border: #E2CFAF;
+  --orange: #B4532A;
+  --orange-hover: #96411F;
+  --orange-soft: #FBF0E4;
+  --hero-dark: #2B170A;
+  --hero-orange: #7A381C;
   --green: #16A34A;
   --green-soft: #DCFCE7;
   --red: #DC2626;
@@ -21,10 +23,10 @@
   --amber-text: #92400E;
   --blue-soft: #DBEAFE;
   --blue-text: #1E40AF;
-  --grey-soft: #ECECE8;
+  --grey-soft: #E5E7EB;
   --radius: 16px;
-  --shadow: 0 2px 10px rgba(17, 17, 17, 0.04);
-  --shadow-md: 0 10px 28px rgba(17, 17, 17, 0.08);
+  --shadow: 0 4px 14px rgba(59, 36, 18, 0.08);
+  --shadow-md: 0 12px 28px rgba(59, 36, 18, 0.16);
   --sidebar-w: 224px;
 }
 
@@ -46,8 +48,9 @@ body {
 .sidebar {
   width: var(--sidebar-w);
   flex-shrink: 0;
-  background: var(--card);
-  border-right: 1px solid var(--border);
+  background: var(--header);
+  color: #FFFFFF;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
   padding: 20px 14px;
   display: flex;
   flex-direction: column;
@@ -68,7 +71,7 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--hero-dark), var(--orange));
+  background: var(--orange);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -82,7 +85,7 @@ body {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--ink);
+  color: #FFFFFF;
   letter-spacing: -0.02em;
 }
 
@@ -104,7 +107,7 @@ body {
   font-size: 0.96rem;
   font-weight: 600;
   cursor: pointer;
-  color: var(--muted);
+  color: rgba(255, 245, 230, 0.8);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -119,18 +122,18 @@ body {
 }
 
 .tab-btn:hover {
-  background: var(--bg);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
 }
 
 .tab-btn.active {
-  background: var(--ink);
+  background: var(--orange);
   color: #FFFFFF;
 }
 
 .sidebar-footer {
   padding: 14px 8px 4px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -144,8 +147,8 @@ body {
 }
 
 .safety-banner {
-  background: #FAF9F6;
-  color: var(--muted);
+  background: #EFE0C4;
+  color: var(--text);
   padding: 6px 20px;
   font-size: 0.8rem;
   text-align: center;
@@ -172,11 +175,19 @@ body {
   display: block;
 }
 
-/* Dark gradient hero (#1A0E08 -> #C2410C) */
+/* Speak Hero: photorealistic Kutch desert background with dark readability overlay */
 .hero {
-  background: linear-gradient(135deg, var(--hero-dark) 0%, #5A210B 48%, var(--hero-orange) 100%);
+  background-image:
+    linear-gradient(90deg, rgba(42, 22, 10, 0.86) 0%, rgba(42, 22, 10, 0.62) 48%, rgba(42, 22, 10, 0.18) 100%),
+    url("/static/desert.jpg");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
   border-radius: var(--radius);
-  padding: 32px 32px;
+  padding: 36px 32px;
   color: #FFFFFF;
   box-shadow: var(--shadow-md);
   margin-bottom: 20px;
@@ -188,11 +199,14 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  width: 100%;
 }
 
 .hero-text {
   flex: 1;
   min-width: 0;
+  max-width: 520px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 .hero-village {
@@ -300,7 +314,7 @@ textarea:focus,
 select:focus {
   outline: none;
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(242, 106, 27, 0.16);
+  box-shadow: 0 0 0 3px rgba(180, 83, 42, 0.2);
 }
 
 .input-lang {
@@ -330,8 +344,8 @@ select:focus {
   border-radius: 50%;
   border: none;
   background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 22%, rgba(255, 255, 255, 0) 44%),
-    radial-gradient(circle at 50% 65%, #F26A1B 0%, #3A1A0D 56%, #111111 100%);
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 22%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 50% 65%, #D96C3C 0%, #B4532A 54%, #4A2C17 100%);
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -339,10 +353,10 @@ select:focus {
   justify-content: center;
   cursor: pointer;
   box-shadow:
-    inset 0 4px 10px rgba(255, 255, 255, 0.3),
-    inset 0 -10px 18px rgba(0, 0, 0, 0.55),
-    0 12px 24px rgba(17, 17, 17, 0.28),
-    0 4px 8px rgba(242, 106, 27, 0.26);
+    inset 0 4px 10px rgba(255, 255, 255, 0.28),
+    inset 0 -10px 18px rgba(59, 36, 18, 0.5),
+    0 12px 24px rgba(59, 36, 18, 0.28),
+    0 4px 8px rgba(180, 83, 42, 0.28);
   transition: transform 0.14s ease, box-shadow 0.14s ease;
   font-family: inherit;
 }
@@ -644,12 +658,12 @@ select:focus {
 
 .btn-saffron,
 .btn-primary {
-  background: var(--ink);
+  background: var(--orange);
   color: #FFFFFF;
 }
 .btn-saffron:hover:not(:disabled),
 .btn-primary:hover:not(:disabled) {
-  background: var(--orange);
+  background: var(--orange-hover);
 }
 
 .btn-green,
@@ -723,7 +737,7 @@ select:focus {
 }
 
 .badge-warn { background: var(--amber-soft); color: var(--amber-text); }
-.badge-info { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
+.badge-info { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.22); }
 .badge-muted { background: var(--grey-soft); color: var(--muted); }
 .badge-status { background: var(--orange-soft); color: var(--hero-orange); }
 .badge-submitted { background: var(--blue-soft); color: var(--blue-text); }
@@ -875,7 +889,7 @@ details.timeline-details summary {
     justify-content: space-between;
     padding: 10px 14px;
     border-right: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
   .brand-group {
     padding: 0;
@@ -894,9 +908,9 @@ details.timeline-details summary {
     right: 0;
     flex-direction: row;
     justify-content: space-around;
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    box-shadow: 0 -4px 16px rgba(17, 17, 17, 0.08);
+    background: var(--header);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 -4px 16px rgba(59, 36, 18, 0.18);
     padding: 6px 4px env(safe-area-inset-bottom, 6px);
     z-index: 40;
     gap: 2px;
@@ -917,7 +931,12 @@ details.timeline-details summary {
     padding: 14px 12px 96px;
   }
   .hero {
+    min-height: 185px;
     padding: 24px 18px;
+    background-image:
+      linear-gradient(180deg, rgba(42, 22, 10, 0.72) 0%, rgba(42, 22, 10, 0.45) 100%),
+      url("/static/desert.jpg");
+    background-position: 75% center;
   }
   .hero-village {
     display: none;
