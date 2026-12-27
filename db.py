@@ -3,7 +3,8 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-DB_PATH = os.getenv("GRAMOS_DB", "gramos.db")
+_DEFAULT_DB = "/tmp/gramos.db" if os.getenv("VERCEL") else "gramos.db"
+DB_PATH = os.getenv("GRAMOS_DB", _DEFAULT_DB)
 
 
 def get_conn() -> sqlite3.Connection:

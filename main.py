@@ -1,3 +1,4 @@
+import os
 from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -10,10 +11,13 @@ import db
 import llm
 import rules
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+
 db.init_db()
 
 app = FastAPI(title="GramOS")
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 class SpeakRequest(BaseModel):
@@ -69,7 +73,7 @@ def _enrich_case(c: Dict[str, Any]) -> Dict[str, Any]:
 
 @app.get("/")
 def index():
-    return FileResponse("static/index.html")
+    return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
 
 @app.get("/api/health")
