@@ -3,8 +3,16 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-_DEFAULT_DB = "/tmp/gramos.db" if os.getenv("VERCEL") else "gramos.db"
-DB_PATH = os.getenv("GRAMOS_DB", _DEFAULT_DB)
+def _resolve_db_path() -> str:
+    env_db = os.getenv("GRAMOS_DB")
+    if env_db:
+        return env_db
+    if os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME") or not os.access(".", os.W_OK):
+        return "/tmp/gramos.db"
+    return "gramos.db"
+
+
+DB_PATH = _resolve_db_path()
 
 
 def get_conn() -> sqlite3.Connection:
