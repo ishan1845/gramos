@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramOS — Village Grievance Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <h1>GramOS</h1>
+      </div>
+
+      <nav class="tabs-nav" role="tablist" aria-label="Main navigation">
+        <button class="tab-btn active" data-tab="speak" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span id="nav-speak">Speak</span>
+        </button>
+        <button class="tab-btn" data-tab="confirm" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span id="nav-confirm">Confirm</span>
+        </button>
+        <button class="tab-btn" data-tab="cases" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
+          <span id="nav-cases">My Cases</span>
+        </button>
+        <button class="tab-btn" data-tab="officer" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span id="nav-officer">Officer</span>
+        </button>
+        <button class="tab-btn" data-tab="log" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span id="nav-log">Agent Log</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="offline-badge" class="badge badge-warn hidden">offline mode</span>
+        <span id="clock-badge" class="badge badge-info">Day +0</span>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div id="ui-safety-banner" class="safety-banner">
+        Dummy names and data only. Never enter Aadhaar or bank details.
+      </div>
+
+      <main class="container">
+        <div id="error-box" class="error-box hidden"></div>
+
+        <!-- Tab 1: Speak -->
+        <section id="tab-speak" class="tab-panel active">
+          <div class="hero">
+            <div class="hero-flex">
+              <div class="hero-text">
+                <h2 id="ui-hero-title" class="hero-headline">Speak your problem once</h2>
+                <p id="ui-tagline" class="hero-sub">We file it and follow it up</p>
+              </div>
+              <svg class="hero-village" viewBox="0 0 280 175" fill="none" aria-hidden="true">
+                <!-- Isometric ground tile -->
+                <polygon points="140,162 268,104 140,46 12,104" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+                <polygon points="140,170 268,112 268,104 140,162" fill="rgba(0,0,0,0.22)"/>
+                <polygon points="140,170 12,112 12,104 140,162" fill="rgba(0,0,0,0.14)"/>
+                <!-- Road strip -->
+                <polygon points="62,126 196,65 218,75 84,136" fill="rgba(17,17,17,0.34)"/>
+                <!-- Water tank on stilts -->
+                <line x1="196" y1="90" x2="196" y2="62" stroke="#F4F4F2" stroke-width="2.5"/>
+                <line x1="214" y1="90" x2="214" y2="62" stroke="#E5E5E0" stroke-width="2.5"/>
+                <line x1="205" y1="94" x2="205" y2="66" stroke="#D1D5DB" stroke-width="2"/>
+                <rect x="192" y="42" width="26" height="22" rx="4" fill="#F4F4F2"/>
+                <ellipse cx="205" cy="42" rx="13" ry="5" fill="#FFFFFF"/>
+                <rect x="192" y="48" width="26" height="4" fill="#F26A1B"/>
+                <!-- House 1 (left) -->
+                <polygon points="88,108 118,94 118,68 88,82" fill="#FFFFFF"/>
+                <polygon points="62,96 88,108 88,82 62,70" fill="#EAE6DF"/>
+                <polygon points="58,72 90,54 122,70 88,84" fill="#F26A1B"/>
+                <polygon points="94,105 103,101 103,87 94,91" fill="#1A0E08" opacity="0.65"/>
+                <!-- House 2 (back center) -->
+                <polygon points="146,84 172,72 172,50 146,62" fill="#F8F8F5"/>
+                <polygon points="124,74 146,84 146,62 124,52" fill="#E2DDD5"/>
+                <polygon points="120,54 148,38 176,52 146,64" fill="#EA580C"/>
+                <!-- Street lamp -->
+                <line x1="158" y1="112" x2="158" y2="76" stroke="#F4F4F2" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="158" y1="76" x2="168" y2="76" stroke="#F4F4F2" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="169" cy="78" r="5" fill="#FDE68A" opacity="0.9"/>
+                <circle cx="169" cy="78" r="10" fill="#FDE68A" opacity="0.26"/>
+                <!-- Tree -->
+                <line x1="118" y1="130" x2="118" y2="112" stroke="#5A210B" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="118" cy="105" r="12" fill="#16A34A"/>
+                <circle cx="112" cy="108" r="8" fill="#15803D"/>
+                <circle cx="123" cy="100" r="6" fill="#22C55E"/>
+                <!-- Small bush/tree near back right -->
+                <circle cx="232" cy="104" r="7" fill="#16A34A"/>
+                <circle cx="228" cy="106" r="5" fill="#15803D"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <label for="lang-select" id="ui-lang-label" class="no-margin">Language / ભાષા</label>
+              <select id="lang-select" class="input-lang">
+                <option value="en">English</option>
+                <option value="gu">ગુજરાતી</option>
+              </select>
+            </div>
+
+            <div class="mic-wrap">
+              <button id="mic-btn" class="mic-round" type="button" aria-label="Record voice">
+                <span class="mic-icon">🎤</span>
+                <span id="mic-label" class="mic-sub">Tap to speak</span>
+              </button>
+              <p id="mic-status" class="muted center-text"></p>
+            </div>
+
+            <label for="speak-input" id="ui-speak-label">Describe your problem (name, village, ward, problem):</label>
+            <textarea id="speak-input" rows="4" placeholder="Example: My name is Ramesh, village Rampur, ward 3. No water for 2 days."></textarea>
+
+            <div class="chips-row" id="example-chips"></div>
+
+            <div class="btn-row mt">
+              <button id="send-speak-btn" class="btn btn-primary btn-lg flex-1">
+                <span id="send-spinner" class="spinner hidden"></span>
+                <span id="send-text">Send</span>
+              </button>
+              <button id="new-draft-btn" class="btn btn-secondary btn-lg">New Problem</button>
+            </div>
+
+            <div id="agent-question-box" class="question-box hidden mt">
+              <strong id="ui-agent-asks">Agent asks:</strong>
+              <p id="agent-question-text" class="mt-sm"></p>
+              <div id="multi-problem-btns" class="btn-row mt hidden"></div>
+            </div>
+          </div>
+
+          <div id="speak-stats" class="stats-grid-4">
+            <div class="summary-card">
+              <div id="stat-open" class="summary-num">—</div>
+              <div id="stat-open-lbl" class="summary-lbl">Open</div>
+            </div>
+            <div class="summary-card">
+              <div id="stat-esc" class="summary-num esc">—</div>
+              <div id="stat-esc-lbl" class="summary-lbl">Escalated</div>
+            </div>
+            <div class="summary-card">
+              <div id="stat-res" class="summary-num res">—</div>
+              <div id="stat-res-lbl" class="summary-lbl">Resolved</div>
+            </div>
+            <div class="summary-card">
+              <div id="stat-next-dl" class="summary-num num-sm">—</div>
+              <div id="stat-next-dl-lbl" class="summary-lbl">Next deadline</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Confirm -->
+        <section id="tab-confirm" class="tab-panel">
+          <div class="container-narrow">
+            <div class="card">
+              <h2 id="ui-confirm-title">Review &amp; Confirm</h2>
+              <div id="confirm-empty">
+                <p id="ui-confirm-empty-text" class="muted">No draft ready yet. Start in the Speak tab.</p>
+                <button id="go-to-speak-btn" class="btn btn-primary btn-lg mt">Go to Speak</button>
+              </div>
+              <form id="confirm-form" class="hidden">
+                <input type="hidden" id="confirm-case-id" />
+                <label id="ui-cf-name-lbl">Name</label>
+                <input type="text" id="cf-name" required />
+                <label id="ui-cf-village-lbl">Village</label>
+                <input type="text" id="cf-village" required />
+                <label id="ui-cf-ward-lbl">Ward</label>
+                <input type="text" id="cf-ward" required />
+                <label id="ui-cf-problem-lbl">Problem</label>
+                <textarea id="cf-problem" rows="3" required></textarea>
+                <label id="ui-cf-dept-lbl">Department</label>
+                <select id="cf-department">
+                  <option value="Water">Water (2 days)</option>
+                  <option value="Electricity">Electricity (2 days)</option>
+                  <option value="Roads">Roads (7 days)</option>
+                  <option value="Sanitation">Sanitation (3 days)</option>
+                  <option value="General">General (5 days)</option>
+                </select>
+                <button id="confirm-submit-btn" type="submit" class="btn btn-primary btn-lg btn-block mt">Confirm &amp; Submit</button>
+              </form>
+              <div id="confirm-success" class="success-box hidden mt"></div>
+              <div id="next-problem-box" class="hidden mt">
+                <p id="next-problem-prompt" class="mb-sm"></p>
+                <button id="file-next-problem-btn" class="btn btn-green btn-lg">File next problem</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: My Cases -->
+        <section id="tab-cases" class="tab-panel">
+          <div class="row-between mb">
+            <h2 id="ui-cases-title" class="no-margin">My Cases</h2>
+            <button id="skip-days-btn" class="btn btn-primary btn-lg">Skip 3 days</button>
+          </div>
+          <div id="cases-summary" class="summary-grid mb"></div>
+          <div id="cases-charts" class="charts-grid mb"></div>
+          <div id="cases-list" class="cards-grid"></div>
+        </section>
+
+        <!-- Tab 4: Officer -->
+        <section id="tab-officer" class="tab-panel">
+          <div class="row-between mb">
+            <h2 class="no-margin"><span id="ui-officer-title">Officer Portal</span> <span id="ui-mock-badge" class="badge badge-muted">Mock portal</span></h2>
+            <button id="reset-demo-btn" class="btn btn-danger btn-sm">Reset demo data</button>
+          </div>
+          <div id="officer-ring" class="chart-card mb"></div>
+          <div id="officer-list" class="cards-grid"></div>
+        </section>
+
+        <!-- Tab 5: Agent Log -->
+        <section id="tab-log" class="tab-panel">
+          <div class="container-narrow">
+            <h2 id="ui-log-title">Agent Log</h2>
+            <div id="agent-log-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
