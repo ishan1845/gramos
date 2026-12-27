@@ -7,7 +7,7 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -17,9 +17,16 @@ import db
 import llm
 import rules
 
-db.init_db()
-
 app = FastAPI(title="GramOS")
+
+
+@app.middleware("http")
+async def _ensure_db_middleware(request: Request, call_next):
+    if request.url.path.startswith("/api/"):
+        db.ensure_db()
+    return await call_next(request)
+
+
 if os.path.isdir(STATIC_DIR):
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 

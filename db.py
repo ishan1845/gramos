@@ -7,21 +7,37 @@ def _resolve_db_path() -> str:
     env_db = os.getenv("GRAMOS_DB")
     if env_db:
         return env_db
-    if os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME") or not os.access(".", os.W_OK):
+    if os.getenv("VERCEL") or os.getenv("VERCEL_ENV") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"):
+        return "/tmp/gramos.db"
+    if not os.access(".", os.W_OK):
         return "/tmp/gramos.db"
     return "gramos.db"
 
 
 DB_PATH = _resolve_db_path()
+_INITIALIZED_FOR: Optional[str] = None
 
 
 def get_conn() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    global DB_PATH
+    try:
+        conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    except sqlite3.OperationalError:
+        DB_PATH = "/tmp/gramos.db"
+        conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
 
+def ensure_db() -> None:
+    global _INITIALIZED_FOR
+    if _INITIALIZED_FOR != DB_PATH:
+        init_db()
+        _INITIALIZED_FOR = DB_PATH
+
+
 def init_db() -> None:
+    global _INITIALIZED_FOR
     conn = get_conn()
     try:
         cur = conn.cursor()
@@ -91,6 +107,7 @@ def init_db() -> None:
             """
         )
         conn.commit()
+        _INITIALIZED_FOR = DB_PATH
     finally:
         conn.close()
 
