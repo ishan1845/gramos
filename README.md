@@ -2,6 +2,8 @@
 
 **"Speak your problem once. GramOS files it and follows it up."**
 
+**Live Demo:** [https://gramos-alpha.vercel.app](https://gramos-alpha.vercel.app)
+
 GramOS is a voice-first helper for existing grievance systems, not a replacement, and is not connected to them.
 
 GramOS is a bilingual (Gujarati and English) village grievance filing and follow-up agent built with FastAPI, SQLite, plain HTML/CSS/JS, and Gemini API (with full offline keyword-rule fallback).
